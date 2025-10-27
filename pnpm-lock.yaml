@@ -1304,7 +1304,7 @@ importers:
         version: link:../loggers
       '@opentelemetry/auto-instrumentations-node':
         specifier: ^0.62.1
-        version: 0.62.2(@opentelemetry/api@1.9.0)(@opentelemetry/core@2.2.0(@opentelemetry/api@1.9.0))
+        version: 0.62.2(@opentelemetry/api@1.9.0)(@opentelemetry/core@2.2.0(@opentelemetry/api@1.9.0))(encoding@0.1.13)
       '@opentelemetry/core':
         specifier: ^2.0.1
         version: 2.2.0(@opentelemetry/api@1.9.0)
@@ -1519,7 +1519,7 @@ importers:
         version: 1.9.0
       '@opentelemetry/auto-instrumentations-node':
         specifier: ^0.62.1
-        version: 0.62.2(@opentelemetry/api@1.9.0)(@opentelemetry/core@2.2.0(@opentelemetry/api@1.9.0))
+        version: 0.62.2(@opentelemetry/api@1.9.0)(@opentelemetry/core@2.2.0(@opentelemetry/api@1.9.0))(encoding@0.1.13)
       '@opentelemetry/core':
         specifier: ^2.0.1
         version: 2.2.0(@opentelemetry/api@1.9.0)
@@ -1570,10 +1570,10 @@ importers:
         version: 16.6.1
       hono:
         specifier: ^4.9.7
-        version: 4.10.1
+        version: 4.10.2
       hono-openapi:
         specifier: ^0.4.8
-        version: 0.4.8(hono@4.10.1)(openapi-types@12.1.3)(zod@3.25.76)
+        version: 0.4.8(hono@4.10.2)(openapi-types@12.1.3)(zod@3.25.76)
       js-tiktoken:
         specifier: ^1.0.20
         version: 1.0.21
@@ -1809,7 +1809,7 @@ importers:
         version: 11.3.2
       hono:
         specifier: ^4.9.7
-        version: 4.10.1
+        version: 4.10.2
       local-pkg:
         specifier: ^1.1.2
         version: 1.1.2
@@ -1837,10 +1837,10 @@ importers:
     devDependencies:
       '@hono/node-server':
         specifier: ^1.19.5
-        version: 1.19.5(hono@4.10.1)
+        version: 1.19.5(hono@4.10.2)
       '@hono/swagger-ui':
         specifier: ^0.5.2
-        version: 0.5.2(hono@4.10.1)
+        version: 0.5.2(hono@4.10.2)
       '@internal/lint':
         specifier: workspace:*
         version: link:../_config
@@ -1876,7 +1876,7 @@ importers:
         version: 2.1.0
       hono-openapi:
         specifier: ^0.4.8
-        version: 0.4.8(hono@4.10.1)(openapi-types@12.1.3)(zod@3.25.76)
+        version: 0.4.8(hono@4.10.2)(openapi-types@12.1.3)(zod@3.25.76)
       rollup-plugin-visualizer:
         specifier: ^5.14.0
         version: 5.14.0(rollup@4.50.2)
@@ -2063,7 +2063,7 @@ importers:
     devDependencies:
       '@hono/node-server':
         specifier: ^1.19.5
-        version: 1.19.5(hono@4.10.1)
+        version: 1.19.5(hono@4.10.2)
       '@internal/lint':
         specifier: workspace:*
         version: link:../_config
@@ -2090,10 +2090,10 @@ importers:
         version: 9.38.0(jiti@2.6.1)
       hono:
         specifier: ^4.9.7
-        version: 4.10.1
+        version: 4.10.2
       hono-mcp-server-sse-transport:
         specifier: 0.0.7
-        version: 0.0.7(@modelcontextprotocol/sdk@1.20.1)(hono@4.10.1)
+        version: 0.0.7(@modelcontextprotocol/sdk@1.20.1)(hono@4.10.2)
       tsup:
         specifier: ^8.5.0
         version: 8.5.0(@microsoft/api-extractor@7.53.1(@types/node@20.19.23))(jiti@2.6.1)(postcss@8.5.6)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.1)
@@ -2148,7 +2148,7 @@ importers:
     devDependencies:
       '@hono/node-server':
         specifier: ^1.19.5
-        version: 1.19.5(hono@4.10.1)
+        version: 1.19.5(hono@4.10.2)
       '@internal/lint':
         specifier: workspace:*
         version: link:../_config
@@ -2172,7 +2172,7 @@ importers:
         version: 9.38.0(jiti@2.6.1)
       hono:
         specifier: ^4.9.7
-        version: 4.10.1
+        version: 4.10.2
       tsup:
         specifier: ^8.5.0
         version: 8.5.0(@microsoft/api-extractor@7.53.1(@types/node@20.19.23))(jiti@2.6.1)(postcss@8.5.6)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.1)
@@ -2203,7 +2203,7 @@ importers:
     devDependencies:
       '@hono/node-server':
         specifier: ^1.19.5
-        version: 1.19.5(hono@4.10.1)
+        version: 1.19.5(hono@4.10.2)
       '@internal/lint':
         specifier: workspace:*
         version: link:../_config
@@ -2230,7 +2230,7 @@ importers:
         version: 9.38.0(jiti@2.6.1)
       hono:
         specifier: ^4.9.7
-        version: 4.10.1
+        version: 4.10.2
       tsup:
         specifier: ^8.5.0
         version: 8.5.0(@microsoft/api-extractor@7.53.1(@types/node@20.19.23))(jiti@2.6.1)(postcss@8.5.6)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.1)
@@ -2850,13 +2850,13 @@ importers:
         version: 5.2.0
       '@inngest/realtime':
         specifier: ^0.4.4
-        version: 0.4.4(encoding@0.1.13)(express@5.1.0)(hono@4.10.1)(react@19.2.0)(typescript@5.9.3)
+        version: 0.4.4(encoding@0.1.13)(express@5.1.0)(hono@4.10.2)(react@19.2.0)(typescript@5.9.3)
       '@opentelemetry/api':
         specifier: ^1.9.0
         version: 1.9.0
       inngest:
         specifier: ^3.44.2
-        version: 3.44.3(encoding@0.1.13)(express@5.1.0)(hono@4.10.1)(typescript@5.9.3)(zod@3.25.76)
+        version: 3.44.3(encoding@0.1.13)(express@5.1.0)(hono@4.10.2)(typescript@5.9.3)(zod@3.25.76)
       zod:
         specifier: ^3.25.76
         version: 3.25.76
@@ -4178,13 +4178,13 @@ importers:
     dependencies:
       '@inngest/realtime':
         specifier: ^0.4.4
-        version: 0.4.4(encoding@0.1.13)(express@5.1.0)(hono@4.10.1)(react@19.2.0)(typescript@5.9.3)
+        version: 0.4.4(encoding@0.1.13)(express@5.1.0)(hono@4.10.2)(react@19.2.0)(typescript@5.9.3)
       '@opentelemetry/api':
         specifier: ^1.9.0
         version: 1.9.0
       inngest:
         specifier: ^3.44.2
-        version: 3.44.3(encoding@0.1.13)(express@5.1.0)(hono@4.10.1)(typescript@5.9.3)(zod@3.25.76)
+        version: 3.44.3(encoding@0.1.13)(express@5.1.0)(hono@4.10.2)(typescript@5.9.3)(zod@3.25.76)
       zod:
         specifier: ^3.25.0 || ^4.0.0
         version: 3.25.76
@@ -4194,7 +4194,7 @@ importers:
         version: 1.3.24(zod@3.25.76)
       '@hono/node-server':
         specifier: ^1.19.5
-        version: 1.19.5(hono@4.10.1)
+        version: 1.19.5(hono@4.10.2)
       '@internal/lint':
         specifier: workspace:*
         version: link:../../packages/_config
@@ -4230,7 +4230,7 @@ importers:
         version: 7.1.0
       hono:
         specifier: ^4.9.7
-        version: 4.10.1
+        version: 4.10.2
       inngest-cli:
         specifier: 1.8.2
         version: 1.8.2(encoding@0.1.13)
@@ -12360,8 +12360,8 @@ packages:
       zod-openapi:
         optional: true
 
-  hono@4.10.1:
-    resolution: {integrity: sha512-rpGNOfacO4WEPClfkEt1yfl8cbu10uB1lNpiI33AKoiAHwOS8lV748JiLx4b5ozO/u4qLjIvfpFsPXdY5Qjkmg==}
+  hono@4.10.2:
+    resolution: {integrity: sha512-p6fyzl+mQo6uhESLxbF5WlBOAJMDh36PljwlKtP5V1v09NxlqGru3ShK+4wKhSuhuYf8qxMmrivHOa/M7q0sMg==}
     engines: {node: '>=16.9.0'}
 
   hpagent@1.2.0:
@@ -19219,13 +19219,13 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@hono/node-server@1.19.5(hono@4.10.1)':
+  '@hono/node-server@1.19.5(hono@4.10.2)':
     dependencies:
-      hono: 4.10.1
+      hono: 4.10.2
 
-  '@hono/swagger-ui@0.5.2(hono@4.10.1)':
+  '@hono/swagger-ui@0.5.2(hono@4.10.2)':
     dependencies:
-      hono: 4.10.1
+      hono: 4.10.2
 
   '@hookform/resolvers@3.10.0(react-hook-form@7.65.0(react@19.2.0))':
     dependencies:
@@ -19328,11 +19328,11 @@ snapshots:
       '@types/node': 20.19.23
       typescript: 5.9.3
 
-  '@inngest/realtime@0.4.4(encoding@0.1.13)(express@5.1.0)(hono@4.10.1)(react@19.2.0)(typescript@5.9.3)':
+  '@inngest/realtime@0.4.4(encoding@0.1.13)(express@5.1.0)(hono@4.10.2)(react@19.2.0)(typescript@5.9.3)':
     dependencies:
       '@standard-schema/spec': 1.0.0
       debug: 4.4.3
-      inngest: 3.44.3(encoding@0.1.13)(express@5.1.0)(hono@4.10.1)(typescript@5.9.3)(zod@3.25.76)
+      inngest: 3.44.3(encoding@0.1.13)(express@5.1.0)(hono@4.10.2)(typescript@5.9.3)(zod@3.25.76)
       react: 19.2.0
       zod: 3.25.76
     transitivePeerDependencies:
@@ -19771,7 +19771,7 @@ snapshots:
       '@mastra/schema-compat': 0.11.4(ai@4.3.19(react@19.2.0)(zod@4.1.12))(zod@4.1.12)
       '@openrouter/ai-sdk-provider-v5': '@openrouter/ai-sdk-provider@1.2.0(ai@4.3.19(react@19.2.0)(zod@4.1.12))(zod@4.1.12)'
       '@opentelemetry/api': 1.9.0
-      '@opentelemetry/auto-instrumentations-node': 0.62.2(@opentelemetry/api@1.9.0)(@opentelemetry/core@2.2.0(@opentelemetry/api@1.9.0))
+      '@opentelemetry/auto-instrumentations-node': 0.62.2(@opentelemetry/api@1.9.0)(@opentelemetry/core@2.2.0(@opentelemetry/api@1.9.0))(encoding@0.1.13)
       '@opentelemetry/core': 2.2.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/exporter-trace-otlp-grpc': 0.203.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/exporter-trace-otlp-http': 0.203.0(@opentelemetry/api@1.9.0)
@@ -19788,8 +19788,8 @@ snapshots:
       ai-v5: ai@5.0.76(zod@4.1.12)
       date-fns: 3.6.0
       dotenv: 16.6.1
-      hono: 4.10.1
-      hono-openapi: 0.4.8(hono@4.10.1)(openapi-types@12.1.3)(zod@4.1.12)
+      hono: 4.10.2
+      hono-openapi: 0.4.8(hono@4.10.2)(openapi-types@12.1.3)(zod@4.1.12)
       js-tiktoken: 1.0.21
       json-schema: 0.4.0
       json-schema-to-zod: 2.6.1
@@ -20191,7 +20191,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@opentelemetry/auto-instrumentations-node@0.62.2(@opentelemetry/api@1.9.0)(@opentelemetry/core@2.2.0(@opentelemetry/api@1.9.0))':
+  '@opentelemetry/auto-instrumentations-node@0.62.2(@opentelemetry/api@1.9.0)(@opentelemetry/core@2.2.0(@opentelemetry/api@1.9.0))(encoding@0.1.13)':
     dependencies:
       '@opentelemetry/api': 1.9.0
       '@opentelemetry/core': 2.2.0(@opentelemetry/api@1.9.0)
@@ -20240,7 +20240,7 @@ snapshots:
       '@opentelemetry/resource-detector-aws': 2.7.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/resource-detector-azure': 0.10.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/resource-detector-container': 0.7.10(@opentelemetry/api@1.9.0)
-      '@opentelemetry/resource-detector-gcp': 0.37.0(@opentelemetry/api@1.9.0)
+      '@opentelemetry/resource-detector-gcp': 0.37.0(@opentelemetry/api@1.9.0)(encoding@0.1.13)
       '@opentelemetry/resources': 2.2.0(@opentelemetry/api@1.9.0)
       '@opentelemetry/sdk-node': 0.203.0(@opentelemetry/api@1.9.0)
     transitivePeerDependencies:
@@ -21394,7 +21394,7 @@ snapshots:
       - encoding
       - supports-color
 
-  '@opentelemetry/resource-detector-gcp@0.37.0(@opentelemetry/api@1.9.0)':
+  '@opentelemetry/resource-detector-gcp@0.37.0(@opentelemetry/api@1.9.0)(encoding@0.1.13)':
     dependencies:
       '@opentelemetry/api': 1.9.0
       '@opentelemetry/core': 2.2.0(@opentelemetry/api@1.9.0)
@@ -26515,28 +26515,28 @@ snapshots:
 
   highlightjs-vue@1.0.0: {}
 
-  hono-mcp-server-sse-transport@0.0.7(@modelcontextprotocol/sdk@1.20.1)(hono@4.10.1):
+  hono-mcp-server-sse-transport@0.0.7(@modelcontextprotocol/sdk@1.20.1)(hono@4.10.2):
     dependencies:
       '@modelcontextprotocol/sdk': 1.20.1
-      hono: 4.10.1
+      hono: 4.10.2
 
-  hono-openapi@0.4.8(hono@4.10.1)(openapi-types@12.1.3)(zod@3.25.76):
+  hono-openapi@0.4.8(hono@4.10.2)(openapi-types@12.1.3)(zod@3.25.76):
     dependencies:
       json-schema-walker: 2.0.0
       openapi-types: 12.1.3
     optionalDependencies:
-      hono: 4.10.1
+      hono: 4.10.2
       zod: 3.25.76
 
-  hono-openapi@0.4.8(hono@4.10.1)(openapi-types@12.1.3)(zod@4.1.12):
+  hono-openapi@0.4.8(hono@4.10.2)(openapi-types@12.1.3)(zod@4.1.12):
     dependencies:
       json-schema-walker: 2.0.0
       openapi-types: 12.1.3
     optionalDependencies:
-      hono: 4.10.1
+      hono: 4.10.2
       zod: 4.1.12
 
-  hono@4.10.1: {}
+  hono@4.10.2: {}
 
   hpagent@1.2.0: {}
 
@@ -26699,7 +26699,7 @@ snapshots:
       - encoding
       - supports-color
 
-  inngest@3.44.3(encoding@0.1.13)(express@5.1.0)(hono@4.10.1)(typescript@5.9.3)(zod@3.25.76):
+  inngest@3.44.3(encoding@0.1.13)(express@5.1.0)(hono@4.10.2)(typescript@5.9.3)(zod@3.25.76):
     dependencies:
       '@bufbuild/protobuf': 2.10.0
       '@inngest/ai': 0.1.7
@@ -26726,7 +26726,7 @@ snapshots:
       zod: 3.25.76
     optionalDependencies:
       express: 5.1.0
-      hono: 4.10.1
+      hono: 4.10.2
       typescript: 5.9.3
     transitivePeerDependencies:
       - encoding
