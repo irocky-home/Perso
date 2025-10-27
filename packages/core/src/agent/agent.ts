@@ -7,7 +7,7 @@ import type { JSONSchema7 } from 'json-schema';
 import { z } from 'zod';
 import type { ZodSchema } from 'zod';
 import type { MastraPrimitives, MastraUnion } from '../action';
-import { AISpanType, getOrCreateSpan, getValidTraceId } from '../ai-tracing';
+import { AISpanType, aiTracingEntrypoint } from '../ai-tracing';
 import type { AISpan, TracingContext, TracingOptions, TracingProperties } from '../ai-tracing';
 import { MastraBase } from '../base';
 import { MastraError, ErrorDomain, ErrorCategory } from '../error';
@@ -2088,7 +2088,7 @@ export class Agent<
           this.logger.debug(`[Agents:${this.name}] - Starting generation`, { runId });
         }
 
-        const agentAISpan = getOrCreateSpan({
+        const agentAISpan = aiTracingEntrypoint.getOrCreateSpan({
           type: AISpanType.AGENT_RUN,
           name: `agent run: '${this.id}'`,
           input: {
@@ -3139,7 +3139,7 @@ export class Agent<
 
     // Set AI Tracing context
     // Note this span is ended at the end of #executeOnFinish
-    const agentAISpan = getOrCreateSpan({
+    const agentAISpan = aiTracingEntrypoint.getOrCreateSpan({
       type: AISpanType.AGENT_RUN,
       name: `agent run: '${this.id}'`,
       input: options.messages,
@@ -3743,7 +3743,7 @@ export class Agent<
     let llmToUse = llm as MastraLLMV1;
 
     const beforeResult = await before();
-    const traceId = getValidTraceId(beforeResult.agentAISpan);
+    const traceId = beforeResult.agentAISpan?.externalTraceId;
 
     // Check for tripwire and return early if triggered
     if (beforeResult.tripwire) {
@@ -4082,7 +4082,7 @@ export class Agent<
     }
 
     const beforeResult = await before();
-    const traceId = getValidTraceId(beforeResult.agentAISpan);
+    const traceId = beforeResult.agentAISpan?.externalTraceId;
 
     // Check for tripwire and return early if triggered
     if (beforeResult.tripwire) {

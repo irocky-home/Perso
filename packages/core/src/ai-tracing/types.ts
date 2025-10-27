@@ -386,6 +386,9 @@ export interface AISpan<TType extends AISpanType> extends BaseSpan<TType> {
 
   /** Returns a lightweight span ready for export */
   exportSpan(includeInternalSpans?: boolean): ExportedAISpan<TType> | undefined;
+
+  /** Returns the traceId on span, unless NoOpSan, then undefined */
+  get externalTraceId(): string | undefined;
 }
 
 /**
@@ -396,6 +399,13 @@ export interface ExportedAISpan<TType extends AISpanType> extends BaseSpan<TType
   parentSpanId?: string;
   /** `TRUE` if the span is the root span of a trace */
   isRootSpan: boolean;
+}
+
+export interface IModelSpanTracker {
+  getTracingContext(): TracingContext;
+  reportGenerationError(options: ErrorSpanOptions<AISpanType.MODEL_GENERATION>): void;
+  endGeneration(options?: EndSpanOptions<AISpanType.MODEL_GENERATION>): void;
+  wrapStream<T extends { pipeThrough: Function }>(stream: T): T;
 }
 
 /**
@@ -550,6 +560,18 @@ export interface ErrorSpanOptions<TType extends AISpanType> extends UpdateBaseOp
   error: MastraError | Error;
   /** End the span when true */
   endSpan?: boolean;
+}
+
+export interface GetOrCreateSpanOptions<TType extends AISpanType> {
+  type: TType;
+  name: string;
+  input?: any;
+  attributes?: AISpanTypeMap[TType];
+  metadata?: Record<string, any>;
+  tracingPolicy?: TracingPolicy;
+  tracingOptions?: TracingOptions;
+  tracingContext?: TracingContext;
+  runtimeContext?: RuntimeContext;
 }
 
 // ============================================================================

@@ -115,10 +115,10 @@ interface ConfigSelectorOptions {
 
 # Registry Functions
 
-## setupAITracing
+## setupAITracingRegistry
 
 ```typescript
-function setupAITracing(config: ObservabilityRegistryConfig): void;
+function setupAITracingRegistry(config: ObservabilityRegistryConfig): void;
 ```
 
 Initializes AI tracing from configuration. Called automatically by Mastra constructor.

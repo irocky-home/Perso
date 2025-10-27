@@ -3,7 +3,8 @@
  */
 
 import type { AITracingEvent, AnyExportedAISpan, TracingConfig } from '@mastra/core/ai-tracing';
-import { AITracingEventType, BaseExporter } from '@mastra/core/ai-tracing';
+import { AITracingEventType } from '@mastra/core/ai-tracing';
+import { BaseExporter } from '@mastra/observability';
 import { diag, DiagConsoleLogger, DiagLogLevel } from '@opentelemetry/api';
 import { resourceFromAttributes } from '@opentelemetry/resources';
 import { BatchSpanProcessor } from '@opentelemetry/sdk-trace-base';

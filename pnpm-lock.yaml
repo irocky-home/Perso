@@ -831,6 +831,9 @@ importers:
 
   observability/braintrust:
     dependencies:
+      '@mastra/observability':
+        specifier: workspace:*
+        version: link:../mastra
       braintrust:
         specifier: ^0.4.3
         version: 0.4.6(@aws-sdk/credential-provider-web-identity@3.911.0)(zod@4.1.12)
@@ -865,6 +868,9 @@ importers:
 
   observability/langfuse:
     dependencies:
+      '@mastra/observability':
+        specifier: workspace:*
+        version: link:../mastra
       langfuse:
         specifier: ^3.38.5
         version: 3.38.6
@@ -899,6 +905,9 @@ importers:
 
   observability/langsmith:
     dependencies:
+      '@mastra/observability':
+        specifier: workspace:*
+        version: link:../mastra
       langsmith:
         specifier: '>=0.3.72'
         version: 0.3.74(@opentelemetry/api@1.9.0)(@opentelemetry/exporter-trace-otlp-proto@0.205.0(@opentelemetry/api@1.9.0))(@opentelemetry/sdk-trace-base@2.2.0(@opentelemetry/api@1.9.0))(openai@5.23.2(ws@8.18.3)(zod@3.25.76))
@@ -972,6 +981,9 @@ importers:
 
   observability/otel-exporter:
     dependencies:
+      '@mastra/observability':
+        specifier: workspace:*
+        version: link:../mastra
       '@opentelemetry/api':
         specifier: ^1.9.0
         version: 1.9.0
