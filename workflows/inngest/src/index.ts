@@ -1043,7 +1043,7 @@ export function init(inngest: Inngest) {
       });
 
       wf.setStepFlow(workflow.stepGraph);
-      wf.commit();
+      (wf as any).commit();
       return wf;
     },
   };
