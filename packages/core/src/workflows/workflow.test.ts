@@ -4,7 +4,7 @@ import path from 'path';
 import { simulateReadableStream } from 'ai';
 import { MockLanguageModelV1 } from 'ai/test';
 import { MockLanguageModelV2 } from 'ai-v5/test';
-import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterAll, beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { z } from 'zod';
 import { z as zv4 } from 'zod-v4';
 import { createTool, Mastra } from '..';
@@ -6396,6 +6396,45 @@ describe('Workflow', () => {
         },
       });
       expect((result.steps?.['test-workflow'] as any)?.error).toMatch(/^Error: Error: Step execution failed/);
+    });
+
+    it('WorkflowResult.error should be string, not Error instance', async () => {
+      const errorMessage = 'Step execution failed';
+
+      const failingStep = createStep({
+        id: 'failing-step',
+        execute: async () => {
+          throw new Error(errorMessage);
+        },
+        inputSchema: z.object({}),
+        outputSchema: z.object({}),
+      });
+
+      const workflow = createWorkflow({
+        id: 'test-error-type',
+        inputSchema: z.object({}),
+        outputSchema: z.object({}),
+      });
+
+      workflow.then(failingStep).commit();
+
+      const run = await workflow.createRunAsync();
+      const result = await run.start({ inputData: {} });
+
+      expect(result.status).toBe('failed');
+
+      if (result.status !== 'failed') {
+        throw new Error('Workflow should have failed');
+      }
+
+      expectTypeOf(result.error).toBeString();
+      expectTypeOf(result.error).not.toEqualTypeOf<Error>();
+
+      expect(typeof result.error).toBe('string');
+      expect(result.error).toBe(`Error: ${errorMessage}`);
+
+      const error: unknown = result.error;
+      expect(error instanceof Error).toBe(false);
     });
   });
 
