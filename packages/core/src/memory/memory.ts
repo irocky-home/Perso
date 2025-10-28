@@ -3,8 +3,11 @@ import type { AssistantContent, UserContent, CoreMessage, EmbeddingModel } from 
 import { MessageList } from '../agent/message-list';
 import type { MastraMessageV2, UIMessageWithMetadata } from '../agent/message-list';
 import { MastraBase } from '../base';
+import { MastraError } from '../error';
 import { ModelRouterEmbeddingModel } from '../llm/model/index.js';
 import type { Mastra } from '../mastra';
+import type { InputProcessor, OutputProcessor } from '../processors';
+import { MessageHistory, SemanticRecall, WorkingMemory } from '../processors/processors';
 import type { MastraStorage, PaginationInfo, StorageGetMessagesArg, ThreadSortOptions } from '../storage';
 import { augmentWithInit } from '../storage/storageWithInit';
 import type { ToolAction } from '../tools';
@@ -83,7 +86,36 @@ export abstract class MastraMemory extends MastraBase {
     super({ component: 'MEMORY', name: config.name });
 
     if (config.options) this.threadConfig = this.getMergedThreadConfig(config.options);
-    if (config.processors) this.processors = config.processors;
+
+    // DEPRECATION: Block old processors config
+    if (config.processors) {
+      throw new Error(
+        `The 'processors' option in Memory is deprecated and has been removed.
+      
+Please use the new Input/Output processor system instead:
+
+OLD (deprecated):
+  new Memory({
+    processors: [new TokenLimiter(100000)]
+  })
+
+NEW (use this):
+  new Agent({
+    memory,
+    outputProcessors: [
+      new TokenLimiterProcessor(100000)
+    ]
+  })
+
+Or pass memory directly to processor arrays:
+  new Agent({
+    inputProcessors: [memory],
+    outputProcessors: [memory]
+  })
+
+See: https://mastra.ai/en/docs/memory/processors`,
+      );
+    }
     if (config.storage) {
       this._storage = augmentWithInit(config.storage);
       this._hasOwnStorage = true;
@@ -92,14 +124,18 @@ export abstract class MastraMemory extends MastraBase {
     if (this.threadConfig.semanticRecall) {
       if (!config.vector) {
         throw new Error(
-          `Semantic recall requires a vector store to be configured.\n\nhttps://mastra.ai/en/docs/memory/semantic-recall`,
+          `Semantic recall requires a vector store to be configured.
+
+https://mastra.ai/en/docs/memory/semantic-recall`,
         );
       }
       this.vector = config.vector;
 
       if (!config.embedder) {
         throw new Error(
-          `Semantic recall requires an embedder to be configured.\n\nhttps://mastra.ai/en/docs/memory/semantic-recall`,
+          `Semantic recall requires an embedder to be configured.
+
+https://mastra.ai/en/docs/memory/semantic-recall`,
         );
       }
 
@@ -129,7 +165,9 @@ export abstract class MastraMemory extends MastraBase {
   get storage() {
     if (!this._storage) {
       throw new Error(
-        `Memory requires a storage provider to function. Add a storage configuration to Memory or to your Mastra instance.\n\nhttps://mastra.ai/en/docs/memory/overview`,
+        `Memory requires a storage provider to function. Add a storage configuration to Memory or to your Mastra instance.
+
+https://mastra.ai/en/docs/memory/overview`,
       );
     }
     return this._storage;
@@ -521,4 +559,133 @@ export abstract class MastraMemory extends MastraBase {
    * @returns Promise that resolves when all messages are deleted
    */
   abstract deleteMessages(messageIds: string[]): Promise<void>;
+
+  /**
+   * Get input processors for this memory instance.
+   * This allows Memory to be used as a ProcessorProvider in Agent's inputProcessors array.
+   * @param context - Optional execution context with threadId and resourceId
+   * @returns Array of input processors configured for this memory instance
+   */
+  getInputProcessors(): InputProcessor[] {
+    const processors: InputProcessor[] = [];
+
+    // Add semantic recall processor if configured
+    if (this.threadConfig.semanticRecall && this.vector && this.embedder) {
+      if (!this.storage?.stores?.memory)
+        throw new MastraError({
+          category: 'USER',
+          domain: 'MASTRA_MEMORY',
+          id: 'SEMANTIC_RECALL_MISSING_STORAGE_ADAPTER',
+          text: 'Using Mastra Memory semantic recall requires a storage adapter but no attached adapter was detected.',
+        });
+
+      const semanticConfig =
+        typeof this.threadConfig.semanticRecall === 'boolean'
+          ? {
+              topK: undefined,
+              messageRange: undefined,
+              scope: undefined,
+              threshold: undefined,
+              indexName: undefined,
+            }
+          : this.threadConfig.semanticRecall;
+
+      processors.push(
+        new SemanticRecall({
+          storage: this.storage.stores.memory,
+          vector: this.vector,
+          embedder: this.embedder,
+          topK: semanticConfig.topK,
+          messageRange: semanticConfig.messageRange,
+          scope: semanticConfig.scope,
+          threshold: semanticConfig.threshold,
+          indexName: semanticConfig.indexName,
+        }),
+      );
+    }
+
+    // Add working memory input processor if configured
+    if (this.threadConfig.workingMemory) {
+      if (!this.storage?.stores?.memory)
+        throw new MastraError({
+          category: 'USER',
+          domain: 'MASTRA_MEMORY',
+          id: 'WORKING_MEMORY_MISSING_STORAGE_ADAPTER',
+          text: 'Using Mastra Memory working memory requires a storage adapter but no attached adapter was detected.',
+        });
+
+      // Convert string template to WorkingMemoryTemplate format
+      let template: { format: 'markdown' | 'json'; content: string } | undefined;
+      if (this.threadConfig.workingMemory.template) {
+        template = {
+          format: 'markdown',
+          content: this.threadConfig.workingMemory.template,
+        };
+      }
+
+      processors.push(
+        new WorkingMemory({
+          storage: this.storage.stores.memory,
+          template,
+          scope: this.threadConfig.workingMemory.scope,
+          useVNext: 'version' in this.threadConfig.workingMemory && this.threadConfig.workingMemory.version === 'vnext',
+        }),
+      );
+    }
+
+    const lastMessages = this.threadConfig.lastMessages;
+    if (lastMessages) {
+      if (!this.storage?.stores?.memory)
+        throw new MastraError({
+          category: 'USER',
+          domain: 'MASTRA_MEMORY',
+          id: 'MESSAGE_HISTORY_MISSING_STORAGE_ADAPTER',
+          text: 'Using Mastra Memory message history requires a storage adapter but no attached adapter was detected.',
+        });
+      processors.push(
+        new MessageHistory({
+          storage: this.storage.stores.memory,
+          lastMessages: typeof lastMessages === 'number' ? lastMessages : undefined,
+        }),
+      );
+    }
+
+    return processors;
+  }
+
+  /**
+   * Get output processors for this memory instance
+   * This allows Memory to be used as a ProcessorProvider in Agent's outputProcessors array.
+   * @returns Array of output processors configured for this memory instance
+   */
+  getOutputProcessors(): OutputProcessor[] {
+    const processors: OutputProcessor[] = [];
+
+    const lastMessages = this.threadConfig.lastMessages;
+    if (lastMessages) {
+      if (!this.storage?.stores?.memory)
+        throw new MastraError({
+          category: 'USER',
+          domain: 'MASTRA_MEMORY',
+          id: 'MESSAGE_HISTORY_MISSING_STORAGE_ADAPTER',
+          text: 'Using Mastra Memory message history requires a storage adapter but no attached adapter was detected.',
+        });
+      processors.push(
+        new MessageHistory({
+          storage: this.storage.stores.memory,
+          lastMessages: typeof lastMessages === 'number' ? lastMessages : undefined,
+        }),
+      );
+    }
+
+    // TODO: Add working memory output processor when implemented
+    // if (this.threadConfig.workingMemory) {
+    //   processors.push(new WorkingMemoryProcessor({
+    //     storage: this.storage.memory,
+    //     ...this.threadConfig.workingMemory
+    //   }));
+    // }
+
+    return processors;
+  }
 }
